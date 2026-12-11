@@ -8,11 +8,23 @@ spring:
       chat:
         options:
           model: deepseek-flash
+      embedding:
+        api-key: ${ALI_API_KEY}
+        base-url: https://ws-k3b78305fytjh8xp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
+        model: qwen3.7-text-embedding
+        dimensions: 1024
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/itheima?useSSL=false&serverTimezone=UTC
     username: root
     password: 1234
+
 logging:
   level:
     org.springframework.ai: DEBUG
